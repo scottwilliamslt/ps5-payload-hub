@@ -54,12 +54,12 @@ static void test_github_parse(void) {
 static void test_config_and_discovery(void) {
     const char *base_tmp = getenv("TMPDIR");
     if (!base_tmp || !base_tmp[0]) base_tmp = "/tmp";
-    char tmp_dir[HUB_MAX_PATH];
+    char tmp_dir[256];
     snprintf(tmp_dir, sizeof(tmp_dir), "%s/ps5hub_test_XXXXXX", base_tmp);
     assert(mkdtemp(tmp_dir) != NULL);
 
-    char cfg_path[HUB_MAX_PATH];
-    char payloads_dir[HUB_MAX_PATH];
+    char cfg_path[384];
+    char payloads_dir[384];
     snprintf(cfg_path, sizeof(cfg_path), "%s/config.json", tmp_dir);
     snprintf(payloads_dir, sizeof(payloads_dir), "%s/payloads", tmp_dir);
     assert(hub_mkdir_p(payloads_dir) == 0);
@@ -79,7 +79,7 @@ static void test_config_and_discovery(void) {
     assert(strcmp(reloaded.webkit_repo, "itsPLK/ps5-webkit-autoloader") == 0);
 
     /* Drop extra payloads into folder: one known in catalog, one unknown, one reserved */
-    char p1[HUB_MAX_PATH], p2[HUB_MAX_PATH], p3[HUB_MAX_PATH];
+    char p1[512], p2[512], p3[512];
     snprintf(p1, sizeof(p1), "%s/websrv.elf", payloads_dir);
     snprintf(p2, sizeof(p2), "%s/custom_tool.bin", payloads_dir);
     snprintf(p3, sizeof(p3), "%s/ps5_hub.elf", payloads_dir);

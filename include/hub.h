@@ -46,9 +46,9 @@
 
 #define HUB_MAX_PAYLOADS   64
 #define HUB_MAX_CATALOG    128
-#define HUB_MAX_PATH       512
+#define HUB_MAX_PATH       1024
 #define HUB_MAX_URL        1024
-#define HUB_MAX_NAME       128
+#define HUB_MAX_NAME       256
 #define HUB_MAX_TAG        64
 #define HUB_MAX_REPO       160
 #define HUB_MAX_PATTERN    128
