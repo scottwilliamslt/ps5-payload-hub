@@ -51,7 +51,7 @@
 #define HUB_MAX_NAME       256
 #define HUB_MAX_TAG        64
 #define HUB_MAX_REPO       160
-#define HUB_MAX_PATTERN    128
+#define HUB_MAX_PATTERN    256
 
 /* Logging and PS5 toast notifications (src/notify.c) */
 void hub_log_init(const char *log_path);

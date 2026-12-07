@@ -398,7 +398,7 @@ void hub_run_updates(const HubConfig *cfg, HubState *state,
                                     cfg->download_timeout_sec, &rel) == 0) {
             char cur_ver[HUB_MAX_TAG];
             snprintf(cur_ver, sizeof(cur_ver), "v%s", HUB_VERSION);
-            char key[HUB_MAX_REPO];
+            char key[HUB_MAX_REPO + 16];
             snprintf(key, sizeof(key), "self:%s", cfg->self_update_repo);
             const char *recorded = hub_state_get_tag(state, key);
 
@@ -425,7 +425,7 @@ void hub_run_updates(const HubConfig *cfg, HubState *state,
         if (hub_github_fetch_latest(cfg->webkit_repo, cfg->webkit_asset,
                                     cfg->connect_timeout_sec,
                                     cfg->download_timeout_sec, &rel) == 0) {
-            char key[HUB_MAX_REPO];
+            char key[HUB_MAX_REPO + 16];
             snprintf(key, sizeof(key), "webkit:%s", cfg->webkit_repo);
             const char *recorded = hub_state_get_tag(state, key);
 

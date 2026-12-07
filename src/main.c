@@ -143,7 +143,7 @@ int main(int argc, char *argv[]) {
 
         /* 6. Auto-run WebKit Autoloader installer at the very end if updated */
         if (summary.webkit_updated && summary.webkit_installer_path[0]) {
-            char key[HUB_MAX_REPO];
+            char key[HUB_MAX_REPO + 16];
             snprintf(key, sizeof(key), "webkit:%s", cfg.webkit_repo);
 
             if (cfg.webkit_auto_run_installer) {

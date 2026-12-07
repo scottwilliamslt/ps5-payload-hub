@@ -4,8 +4,8 @@
 #include "hub.h"
 
 typedef struct {
-    char key[HUB_MAX_REPO]; /* Usually "owner/repo" or filename */
-    char tag[HUB_MAX_TAG];  /* Last installed GitHub release tag_name */
+    char key[HUB_MAX_REPO + 16]; /* Usually "owner/repo", "self:...", or "webkit:..." */
+    char tag[HUB_MAX_TAG];       /* Last installed GitHub release tag_name */
 } StateEntry;
 
 typedef struct {
