@@ -1,0 +1,73 @@
+name: Build PS5 Payload Hub ELF
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  test-host:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run host-side unit tests
+        run: make test-host
+
+  build-ps5-elf:
+    needs: test-host
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install Clang 18 & build tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y clang-18 lld-18 python3 python3-pyelftools curl xz-utils pkg-config
+          sudo ln -sf /usr/bin/clang-18 /usr/bin/clang
+          sudo ln -sf /usr/bin/clang++-18 /usr/bin/clang++
+          sudo ln -sf /usr/bin/ld.lld-18 /usr/bin/ld.lld
+
+      - name: Cache PS5 Payload SDK + mbedTLS + libcurl
+        id: sdk-cache
+        uses: actions/cache@v4
+        with:
+          path: /opt/ps5-payload-sdk
+          key: ps5-sdk-mbedtls-curl-v1-${{ hashFiles('scripts/build_deps.sh') }}
+
+      - name: Build PS5 Payload SDK & deps (on cache miss)
+        if: steps.sdk-cache.outputs.cache-hit != 'true'
+        run: |
+          sudo mkdir -p /opt/ps5-payload-sdk
+          sudo chown -R "$USER:$USER" /opt/ps5-payload-sdk
+          git clone --depth 1 https://github.com/ps5-payload-dev/sdk.git /tmp/ps5-sdk-src
+          make -C /tmp/ps5-sdk-src DESTDIR=/opt/ps5-payload-sdk install
+          rm -rf /tmp/ps5-sdk-src
+          chmod +x scripts/build_deps.sh
+          PS5_PAYLOAD_SDK=/opt/ps5-payload-sdk bash scripts/build_deps.sh
+
+      - name: Compile ps5_hub.elf
+        run: make SDK=/opt/ps5-payload-sdk clean all
+
+      - name: Upload ELF build artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: ps5_hub-elf
+          path: ps5_hub.elf
+
+      - name: Publish GitHub Release (on v* tag)
+        if: startsWith(github.ref, 'refs/tags/v')
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          TAG="${GITHUB_REF_NAME}"
+          cp ps5_hub.elf "ps5_hub_${TAG}.elf"
+          gh release create "$TAG" \
+            --title "PS5 Payload Hub $TAG" \
+            --generate-notes \
+            "ps5_hub.elf" \
+            "ps5_hub_${TAG}.elf"

@@ -1,0 +1,3 @@
+# Place this file and ps5_hub.elf in /data/ps5_autoloader/
+# ps5-webkit-autoloader will skip its default Payload Manager and run ps5_hub.elf directly.
+ps5_hub.elf

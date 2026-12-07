@@ -1,0 +1,8 @@
+build/
+src/*.o
+include/assets_cacert_pem.h
+ps5_hub.elf
+ps5_hub_*.elf
+*.tmp
+__pycache__/
+*.pyc

@@ -1,0 +1,84 @@
+{
+  "notifications": true,
+  "auto_update": true,
+  "import_from_usb": true,
+  "default_delay_ms": 1500,
+  "update_start_delay_ms": 3000,
+  "connect_timeout_sec": 8,
+  "download_timeout_sec": 60,
+  "catalog_url": "https://raw.githubusercontent.com/scottwilliamslt/ps5-payload-hub/main/config/catalog.json",
+  "self_update": {
+    "enabled": true,
+    "repo": "scottwilliamslt/ps5-payload-hub",
+    "asset_pattern": "ps5_hub.elf",
+    "install_path": "/data/ps5_autoloader/ps5_hub.elf"
+  },
+  "webkit_autoloader": {
+    "enabled": true,
+    "auto_run_installer": true,
+    "repo": "itsPLK/ps5-webkit-autoloader",
+    "asset_pattern": "webkit-autoloader-installer_*.elf"
+  },
+  "payloads": [
+    {
+      "name": "kstuff-ng",
+      "filename": "kstuff.elf",
+      "repo": "EchoStretch/kstuff-ng",
+      "asset_pattern": "kstuff.elf",
+      "enabled": true,
+      "auto_update": true,
+      "priority": 10,
+      "delay_after_ms": 10000
+    },
+    {
+      "name": "nanoDNS",
+      "filename": "nanodns.elf",
+      "repo": "drakmor/nanoDNS",
+      "asset_pattern": "nanodns.elf",
+      "enabled": true,
+      "auto_update": true,
+      "priority": 20,
+      "delay_after_ms": 1500
+    },
+    {
+      "name": "ShadowMountPlus",
+      "filename": "shadowmountplus.elf",
+      "repo": "drakmor/ShadowMountPlus",
+      "asset_pattern": "shadowmountplus.elf",
+      "enabled": true,
+      "auto_update": true,
+      "priority": 30,
+      "delay_after_ms": 1500
+    },
+    {
+      "name": "PS5Upload",
+      "filename": "ps5upload.elf",
+      "repo": "phantomptr/ps5upload",
+      "asset_pattern": "ps5upload-*.elf",
+      "enabled": true,
+      "auto_update": true,
+      "priority": 40,
+      "delay_after_ms": 1500
+    },
+    {
+      "name": "Payload Manager",
+      "filename": "pldmgr.elf",
+      "repo": "itsPLK/ps5-payload-manager",
+      "asset_pattern": "pldmgr_*.elf",
+      "enabled": true,
+      "auto_update": true,
+      "priority": 50,
+      "delay_after_ms": 1500
+    },
+    {
+      "name": "ftpsrv",
+      "filename": "ftpsrv-ps5.elf",
+      "repo": "ps5-payload-dev/ftpsrv",
+      "asset_pattern": "ftpsrv-ps5.elf",
+      "enabled": true,
+      "auto_update": true,
+      "priority": 60,
+      "delay_after_ms": 1000
+    }
+  ]
+}
